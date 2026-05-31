@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens — also available as CSS vars for dynamic SVG styles (gauge arcs, etc.) */
+:root {
+  --bg: #1a1a1a;
+  --surface: #242424;
+  --elev: #2e2e2e;
+  --amber: #f2a900;
+  --amber-muted: #b07c00;
+  --red: #b23a3a;
+  --border: #3a3a3a;
+  --green: #7daa50;
+  --text-primary: #f5f1e8;
+  --text-secondary: #a8a39a;
+  --text-tertiary: #6e6a63;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-bg text-cream font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tabular figures everywhere — numbers must align in compare cards and charts */
+  * {
+    font-variant-numeric: tabular-nums;
+  }
+}
