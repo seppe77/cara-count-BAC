@@ -1,0 +1,12 @@
+# Design exports — large bundled HTML, not needed to build or serve the app
+design/
+
+# Documentation — specs and build plan, not needed at deploy time
+docs/
+
+# Docker deployment files — irrelevant to Vercel
+Dockerfile
+nginx.conf
+
+# Test files — Vercel doesn't run the test suite
+src/bac/model.test.ts

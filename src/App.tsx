@@ -4,29 +4,18 @@ import SingleUserView from './screens/SingleUserView'
 import CompareView from './screens/CompareView'
 import { createDataSource } from './data'
 
-// Data source is created once for the lifetime of the app.
 const dataSource = createDataSource()
 
 type Tab = 'single' | 'compare'
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('single')
+  const [now, setNow] = useState(Date.now)
 
-  // Phase 2 verification — remove when Phase 5 wires this into real UI.
+  // Tick every 30 s so gauges decay in real time
   useEffect(() => {
-    void (async () => {
-      const users = await dataSource.getUsers()
-      const ids = Object.keys(users)
-      console.info('[Cara BAC] data source ready — users:', ids.length)
-      if (ids[0]) {
-        const consumptions = await dataSource.getConsumptions(ids[0])
-        console.info(
-          `[Cara BAC] ${users[ids[0]]?.displayName ?? ids[0]} — ${consumptions.length} records`,
-          'first:', consumptions[0],
-          'last:', consumptions[consumptions.length - 1],
-        )
-      }
-    })()
+    const id = setInterval(() => setNow(Date.now()), 30_000)
+    return () => clearInterval(id)
   }, [])
 
   return (
@@ -39,7 +28,6 @@ export default function App() {
           </h1>
         </header>
 
-        {/* Tab toggle */}
         <div className="flex mx-6 mt-3 mb-4 border border-divider rounded overflow-hidden">
           <TabButton active={tab === 'single'} onClick={() => setTab('single')}>
             Single
@@ -50,7 +38,9 @@ export default function App() {
         </div>
 
         <main className="flex-1 px-6">
-          {tab === 'single' ? <SingleUserView /> : <CompareView />}
+          {tab === 'single'
+            ? <SingleUserView dataSource={dataSource} now={now} />
+            : <CompareView dataSource={dataSource} now={now} />}
         </main>
 
         <Disclaimer />
@@ -72,9 +62,7 @@ function TabButton({
     <button
       onClick={onClick}
       className={`flex-1 py-2.5 text-sm font-semibold tracking-wide transition-colors ${
-        active
-          ? 'bg-gold text-bg'
-          : 'bg-surface text-stone hover:text-cream'
+        active ? 'bg-gold text-bg' : 'bg-surface text-stone hover:text-cream'
       }`}
     >
       {children}
