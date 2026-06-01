@@ -1,4 +1,4 @@
-# Cara BAC
+# Cara Count BAC
 
 > **Joke tool. Not a breathalyzer. Don't make decisions based on this.**
 
@@ -105,8 +105,8 @@ The Dockerfile is a two-stage build: **Node 18 builder → nginx static server**
 ### Build (static data source, default)
 
 ```bash
-docker build -t cara-bac .
-docker run -p 8080:80 cara-bac
+docker build -t cara-count-bac .
+docker run -p 8080:80 cara-count-bac
 ```
 
 Open **http://localhost:8080**.
@@ -125,9 +125,9 @@ docker build \
   --build-arg VITE_FIREBASE_STORAGE_BUCKET=cara-count.appspot.com \
   --build-arg VITE_FIREBASE_MESSAGING_SENDER_ID=123456789 \
   --build-arg VITE_FIREBASE_APP_ID=1:123456789:web:abc123 \
-  -t cara-bac .
+  -t cara-count-bac .
 
-docker run -p 8080:80 cara-bac
+docker run -p 8080:80 cara-count-bac
 ```
 
 ---
@@ -171,7 +171,7 @@ To **remove a person**: delete their entry. They will no longer appear in any dr
 
 ## 7. What is this?
 
-Cara BAC is a companion to **Cara Count**, a beer-tracking app used by a closed group of friends at the **Graspop Metal Meeting** (GMM) — a heavy metal festival in Dessel, Belgium. Cara Count records who drank what and when; Cara BAC layers a physiological model on top to answer *"how drunk is everyone right now?"*
+Cara Count BAC is a companion to **Cara Count**, a beer-tracking app used by a closed group of friends at the **Graspop Metal Meeting** (GMM) — a heavy metal festival in Dessel, Belgium. Cara Count records who drank what and when; Cara Count BAC layers a physiological model on top to answer *"how drunk is everyone right now?"*
 
 It is a **joke tool for a closed group of friends, not a medical product**. The BAC model (Watson TBW + first-order absorption + zero-order elimination) is a standard simplification and is not medically validated. The estimates are rough. The disclaimer is real.
 

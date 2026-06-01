@@ -24,7 +24,7 @@ export default function App() {
 
         <header className="px-6 pt-8 pb-2">
           <h1 className="font-disp font-bold text-gold text-xl tracking-[0.2em] uppercase">
-            Cara BAC
+            Cara Count BAC
           </h1>
         </header>
 

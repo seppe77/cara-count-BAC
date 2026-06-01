@@ -1,4 +1,4 @@
-# Cara BAC — Build Plan
+# Cara Count BAC — Build Plan
 
 > Phased implementation plan. Approve one phase at a time before proceeding.
 
@@ -67,7 +67,7 @@ The data spans 5 festival days (Jun 18–23 2025, ~120 hours). The global `β ×
 - `.env.example` with all `VITE_*` variables (see table in §9b)
 - `.gitignore` (node_modules, dist, .env)
 - `src/` directory structure (see below)
-- App shell renders: "Cara BAC" title, placeholder for screens, persistent disclaimer footer
+- App shell renders: "Cara Count BAC" title, placeholder for screens, persistent disclaimer footer
 
 **Project structure:**
 ```

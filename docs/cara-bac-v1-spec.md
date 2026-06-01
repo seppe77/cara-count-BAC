@@ -1,4 +1,4 @@
-# Cara BAC — Version 1 Specification
+# Cara Count BAC — Version 1 Specification
 
 A companion web app to **Cara Count** that estimates the blood alcohol content (BAC) of the tracked group during the Graspop Metal Meeting, using the timestamped beer-consumption records already collected by Cara Count.
 
@@ -11,13 +11,13 @@ This document is the single source of truth for two downstream workflows:
 
 ## 1. Purpose & framing
 
-Cara Count records *who drank what beer and when*. Cara BAC layers a physiological model on top of that data to answer a fun question: **"how drunk is everyone, right now?"** — and to plot how that has evolved over the festival.
+Cara Count records *who drank what beer and when*. Cara Count BAC layers a physiological model on top of that data to answer a fun question: **"how drunk is everyone, right now?"** — and to plot how that has evolved over the festival.
 
 It is an **in-joke tool for a closed group of friends**, not a medical or safety product. The copy is playful and irreverent, but the app still carries a small, honest disclaimer (see §8).
 
 Key properties:
 
-- Read-only with respect to Cara Count data — Cara BAC never writes consumptions.
+- Read-only with respect to Cara Count data — Cara Count BAC never writes consumptions.
 - Per-user physiological parameters live in a **hardcoded config file** committed with the app. Only users present in that config are selectable.
 - Estimates are **live**: the "current BAC" reflects `Date.now()` and ticks down on its own as alcohol is metabolized, even when no new beers are logged.
 - The data source is **pluggable**: live Firebase in production, a static JSON export for local testing.
@@ -127,7 +127,7 @@ const GLOBAL_CONFIG = {
 
 ## 5. Units & conventions
 
-- Cara Count stores **litres**. Cara BAC presents BAC in **per-mille (‰)** = grams of ethanol per 100 mL of blood × 10 (the common European convention; the Watson formula below yields BAC in this scale directly when using the `×10` factor).
+- Cara Count stores **litres**. Cara Count BAC presents BAC in **per-mille (‰)** = grams of ethanol per 100 mL of blood × 10 (the common European convention; the Watson formula below yields BAC in this scale directly when using the `×10` factor).
 - Timestamps are **Unix epoch milliseconds**.
 - Body water is computed in litres; blood density factor `1.055` converts body-water alcohol concentration to blood alcohol concentration.
 
@@ -274,7 +274,7 @@ A simple top-level toggle or tab switches between the two.
 
 ## 9b. Deployment & stack
 
-Cara BAC is a **static single-page app** — no backend of its own. It reads Cara Count's Firebase Realtime Database directly from the browser via the Firebase Web SDK, and the BAC math runs client-side. This makes it trivial to ship as static files and run identically in two targets.
+Cara Count BAC is a **static single-page app** — no backend of its own. It reads Cara Count's Firebase Realtime Database directly from the browser via the Firebase Web SDK, and the BAC math runs client-side. This makes it trivial to ship as static files and run identically in two targets.
 
 ### Stack
 

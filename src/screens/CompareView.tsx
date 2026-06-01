@@ -122,7 +122,7 @@ export default function CompareView({ dataSource, now }: Props) {
                 key={cfg.userId}
                 onClick={() => toggle(cfg.userId)}
                 disabled={disabled}
-                className={`flex items-center gap-2 px-3 py-2 rounded border text-sm font-medium transition-colors ${
+                className={`px-3 py-2 rounded border text-sm font-medium transition-colors ${
                   isOn
                     ? 'bg-gold border-gold text-bg'
                     : disabled
@@ -130,12 +130,6 @@ export default function CompareView({ dataSource, now }: Props) {
                     : 'bg-surface border-divider text-stone hover:border-stone hover:text-cream'
                 }`}
               >
-                <img
-                  src={user.photoURL}
-                  alt={user.displayName}
-                  className="w-5 h-5 rounded-full object-cover"
-                  onError={e => { (e.currentTarget as HTMLImageElement).style.visibility = 'hidden' }}
-                />
                 {user.displayName}
               </button>
             )
@@ -153,7 +147,6 @@ export default function CompareView({ dataSource, now }: Props) {
               <UserCard
                 key={uid}
                 displayName={user.displayName}
-                photoURL={user.photoURL}
                 bac={currentBacs[uid] ?? 0}
                 compact
               />

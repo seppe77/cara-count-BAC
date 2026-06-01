@@ -49,7 +49,7 @@ export default function BacChart({ series, height = 210 }: BacChartProps) {
 
   return (
     <ResponsiveContainer width="100%" height={height}>
-      <LineChart data={merged} margin={{ top: 4, right: 8, left: -18, bottom: 0 }}>
+      <LineChart data={merged} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
         <XAxis
           dataKey="t"
           type="number"

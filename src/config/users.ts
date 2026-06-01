@@ -45,7 +45,7 @@ export const USERS_CONFIG: UserBacConfig[] = [
   // Robbe
   { userId: 'KKtRtejIQONpfA4rARpBw0CFw9j2', sex: 'male', weightKg: 75, heightCm: 175, ageYears: 28 },
   // Seppe
-  { userId: 'vlyJlmT5lTZO7kKFmD4SlEQIKhO2', sex: 'male', weightKg: 75, heightCm: 175, ageYears: 28 },
+  { userId: 'vlyJlmT5lTZO7kKFmD4SlEQIKhO2', sex: 'male', weightKg: 78, heightCm: 178, ageYears: 32 },
   // Terry
   { userId: 'svbexQABDsX65LSmyVc8LOtCN2z1', sex: 'male', weightKg: 75, heightCm: 175, ageYears: 28 },
   // Wijntje

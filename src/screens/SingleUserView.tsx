@@ -25,7 +25,6 @@ export default function SingleUserView({ dataSource, now }: Props) {
     return unsub
   }, [dataSource])
 
-  // Auto-select first configured user once the user list is available
   useEffect(() => {
     if (selectedId) return
     const first = USERS_CONFIG.find(cfg => users[cfg.userId])
@@ -37,7 +36,6 @@ export default function SingleUserView({ dataSource, now }: Props) {
     void dataSource.getConsumptions(selectedId).then(setConsumptions)
   }, [dataSource, selectedId])
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -60,7 +58,6 @@ export default function SingleUserView({ dataSource, now }: Props) {
     [consumptions, config, now],
   )
 
-  // Chart refreshes only when consumptions/config change, not on every timer tick
   const chartSeries = useMemo<ChartSeries[]>(() => {
     if (!config || !consumptions.length || !selectedUser) return []
     const lastDrink = consumptions[consumptions.length - 1].timestamp
@@ -75,16 +72,11 @@ export default function SingleUserView({ dataSource, now }: Props) {
       <div ref={dropdownRef} className="relative">
         <button
           onClick={() => setOpen(o => !o)}
-          className="w-full flex items-center gap-3 bg-surface border border-divider rounded px-4 py-3 text-left"
+          className="w-full flex items-center bg-surface border border-divider rounded px-4 py-3 text-left"
         >
-          {selectedUser ? (
-            <>
-              <Avatar url={selectedUser.photoURL} name={selectedUser.displayName} size={8} />
-              <span className="text-cream font-medium">{selectedUser.displayName}</span>
-            </>
-          ) : (
-            <span className="text-stone">Pick someone…</span>
-          )}
+          <span className={selectedUser ? 'text-cream font-medium' : 'text-stone'}>
+            {selectedUser ? selectedUser.displayName : 'Pick someone…'}
+          </span>
           <svg
             className="ml-auto w-4 h-4 text-stone shrink-0"
             viewBox="0 0 16 16"
@@ -102,12 +94,11 @@ export default function SingleUserView({ dataSource, now }: Props) {
               <button
                 key={cfg.userId}
                 onClick={() => { setSelectedId(cfg.userId); setOpen(false) }}
-                className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-surface ${
+                className={`w-full px-4 py-3 text-left font-medium transition-colors hover:bg-surface ${
                   selectedId === cfg.userId ? 'text-gold' : 'text-cream'
                 }`}
               >
-                <Avatar url={user.photoURL} name={user.displayName} size={8} />
-                <span className="font-medium">{user.displayName}</span>
+                {user.displayName}
               </button>
             ))}
           </div>
@@ -126,16 +117,5 @@ export default function SingleUserView({ dataSource, now }: Props) {
         <BacChart series={chartSeries} />
       </div>
     </div>
-  )
-}
-
-function Avatar({ url, name, size }: { url: string; name: string; size: number }) {
-  return (
-    <img
-      src={url}
-      alt={name}
-      className={`w-${size} h-${size} rounded-full object-cover shrink-0`}
-      onError={e => { (e.currentTarget as HTMLImageElement).style.visibility = 'hidden' }}
-    />
   )
 }
